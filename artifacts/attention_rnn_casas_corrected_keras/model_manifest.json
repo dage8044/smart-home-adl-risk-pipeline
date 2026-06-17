@@ -1,0 +1,103 @@
+{
+  "artifact_version": "1.0.0",
+  "created_date": "2026-06-12",
+  "model_name": "corrected_attention_rnn",
+  "framework": {
+    "name": "Keras",
+    "version": "3.14.1",
+    "backend": "TensorFlow",
+    "tensorflow_version": "2.21.0",
+    "device": "CPU"
+  },
+  "training_data": "CASAS labeled hh101-hh130 downloaded snapshot",
+  "preprocessing_config": "configs/casas_paper_preprocessing.yaml",
+  "training_config": "configs/casas_corrected_attention_rnn.yaml",
+  "input_contract": {
+    "input_dim": 41,
+    "feature_order_file": "feature_order.json",
+    "unit": "daily_duration_percentage",
+    "value_range": [0, 100],
+    "day_boundary": "00:00:00-24:00:00",
+    "window_size": 15,
+    "input_timesteps": 14,
+    "missing_activity_policy": "fill_zero"
+  },
+  "architecture": {
+    "lstm_layers": 2,
+    "lstm_hidden_dim": 61,
+    "attention": "Keras dot-product self-attention between LSTM layers",
+    "feed_forward_layers_including_output": 3,
+    "feed_forward_hidden_dim": 13,
+    "dropout": 0.04,
+    "output_activation": "ReLU"
+  },
+  "selection": {
+    "scope": "training windows only",
+    "folds": 3,
+    "splitter": "KFold",
+    "shuffle": true,
+    "random_state": 42,
+    "learning_rate_candidates": [0.1, 0.03, 0.01, 0.003, 0.001],
+    "selected_learning_rate": 0.003,
+    "selection_metric": "mean validation MSE",
+    "test_used_during_selection": false,
+    "dead_output_gate": {
+      "max_dead_target_mass_fraction": 0.05,
+      "max_zero_rate_excess": 0.15
+    }
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-7,
+    "loss": "MSE",
+    "batch_size": 128,
+    "epochs": 80,
+    "output_bias_initializer": "full_train_target_mean",
+    "final_refit_windows": 1165
+  },
+  "result": {
+    "test_windows": 344,
+    "test_mse": 5.67604027114027,
+    "test_mae": 0.6853257628240466,
+    "rolling_window_mean_mse": 4.600023687717982,
+    "rolling_window_mean_mae": 0.637254898766217,
+    "prediction_zero_rate": 0.6320192853091322,
+    "target_zero_rate": 0.5960720363017583,
+    "dead_target_mass_fraction": 0.01227684395614549
+  },
+  "files": {
+    "candidate_fold_metrics.csv": {
+      "sha256": "2dd9d5c1248604a13c03e04c711b981dd3cf37bc98aa071587ebeddf3616a50b"
+    },
+    "candidate_summary.csv": {
+      "sha256": "2771028a8cc4fae7100c87315fdbb9e5c96f1ae17beef0f1b35d6113b10413ba"
+    },
+    "feature_order.json": {
+      "sha256": "4326dd3c652d4ceb628ea811a505f6acb54f38e67f17b3226e77c223b7cd5bc6"
+    },
+    "final_history.csv": {
+      "sha256": "6dd4ae43c04167e88a81403b2a3b35eb07d07181b122ab05eff86722a4c0e12f"
+    },
+    "metrics.json": {
+      "sha256": "a12401d8e9a8d67e12b406d37b6fab47aa9bf4656d095738da2b3cc312cf4bdf"
+    },
+    "model.keras": {
+      "sha256": "aa6c48d45c610444eef7469bd995243f3514efa638f66f298792c76b873ba445"
+    },
+    "model.weights.h5": {
+      "sha256": "72bb899d65acd764bd7a9f7b5e12ea2dbcec22943bc93e8d3f4e60bb5becd8bf"
+    },
+    "output_activity_health.csv": {
+      "sha256": "0f9ff85b75da424ad41b10bb237028f099df985a16666d3ecc8ade06c171986c"
+    }
+  },
+  "limits": [
+    "The downloaded snapshot has 2276 days, while the paper reports 2245.",
+    "Internal shuffled folds can share source days through overlapping windows.",
+    "The final future test MSE is worse than the rolling-window mean baseline.",
+    "This model predicts next-day ADL and does not diagnose an emergency."
+  ]
+}

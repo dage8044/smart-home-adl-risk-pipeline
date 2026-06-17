@@ -1,0 +1,43 @@
+{
+  "protocol": "train_only_cv_corrected_attention_rnn",
+  "selection": {
+    "test_used_during_selection": false,
+    "selected_learning_rate": 0.01,
+    "selection_metric": "mean validation MSE",
+    "output_bias_initializer": "fold_train_target_mean",
+    "selected_epochs": 26,
+    "epoch_selection": "median_best_epoch",
+    "dead_output_gate": {
+      "max_dead_target_mass_fraction": 0.05,
+      "max_zero_rate_excess": 0.15
+    }
+  },
+  "training": {
+    "epochs": 200,
+    "actual_final_epochs": 26,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "final_refit_windows": 1165,
+    "final_training_seconds": 5.1977817000006326
+  },
+  "test": {
+    "windows": 344,
+    "mse": 5.463437905353451,
+    "mae": 0.661174967339205,
+    "rolling_window_mean_mse": 4.600023687717982,
+    "rolling_window_mean_mae": 0.637254898766217,
+    "output_health": {
+      "preactivation_nonpositive_rate": 0.5909671015314805,
+      "prediction_zero_rate": 0.5909671015314805,
+      "target_zero_rate": 0.5960720363017583,
+      "always_zero_activity_count": 13,
+      "dead_relevant_activity_count": 12,
+      "dead_target_mass_fraction": 0.01227684395614549,
+      "nonpositive_bias_count": 11
+    }
+  },
+  "paper_reported": {
+    "mse": 4.38,
+    "mae": 0.78
+  }
+}

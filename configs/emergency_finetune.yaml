@@ -1,0 +1,27 @@
+paths:
+  ribboncare_daily_adl_path: data/processed/ribboncare/daily_adl.csv
+  emergency_event_path: data/processed/ribboncare/emergency_events.csv
+  pretrained_encoder_path: outputs/base_model/encoder.pt
+  output_dir: outputs/emergency
+
+data:
+  window_size: 15
+  pre_event_days: 30
+  label_mode: binary
+  exclude_post_event: true
+
+model:
+  freeze_encoder: true
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.2
+  bidirectional: false
+  emergency_head_hidden_dim: 64
+  output_dim: 1
+
+training:
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.001
+  loss: bce
+

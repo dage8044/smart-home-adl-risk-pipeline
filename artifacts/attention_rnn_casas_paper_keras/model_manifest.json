@@ -1,0 +1,99 @@
+{
+  "artifact_version": "4.0.0",
+  "created_date": "2026-06-12",
+  "framework": {
+    "name": "Keras",
+    "version": "3.14.1",
+    "backend": "TensorFlow",
+    "tensorflow_version": "2.21.0",
+    "device": "CPU"
+  },
+  "model_name": "paper_attention_rnn",
+  "training_data": "CASAS labeled hh101-hh130 downloaded snapshot",
+  "preprocessing_config": "configs/casas_paper_preprocessing.yaml",
+  "input_contract": {
+    "input_dim": 41,
+    "feature_order_file": "feature_order.json",
+    "unit": "daily_duration_percentage",
+    "value_range": [0, 100],
+    "day_boundary": "00:00:00-24:00:00",
+    "window_size": 15,
+    "input_timesteps": 14,
+    "missing_activity_policy": "fill_zero"
+  },
+  "architecture": {
+    "lstm_layers": 2,
+    "lstm_hidden_dim": 61,
+    "attention": "Keras dot-product self-attention between LSTM layers",
+    "feed_forward_layers_including_output": 3,
+    "feed_forward_hidden_layers": 2,
+    "feed_forward_hidden_dim": 13,
+    "dropout": 0.04,
+    "dropout_placement": "after each LSTM and feed-forward hidden layer",
+    "output_activation": "ReLU"
+  },
+  "training": {
+    "optimizer": "Adam",
+    "learning_rate": 0.1,
+    "beta1": 0.9,
+    "beta2": 0.999,
+    "epsilon": 1e-7,
+    "loss": "MSE",
+    "batch_size": 128,
+    "epochs": 80,
+    "folds": 3,
+    "cross_validation": {
+      "splitter": "KFold",
+      "shuffle": true,
+      "random_state": 42,
+      "scope": "training windows only"
+    },
+    "selected_fold": 1,
+    "selection_rule": "lowest validation MSE; future test metrics not used"
+  },
+  "result": {
+    "train_windows": 1165,
+    "test_windows": 344,
+    "validation_mse_mean": 9.319080918820289,
+    "validation_mse_std": 2.3438635746789536,
+    "validation_mae_mean": 0.9169886895703989,
+    "validation_mae_std": 0.04511406860474934,
+    "test_mse_mean": 7.15784470634743,
+    "test_mse_std": 0.30843534100673486,
+    "test_mae_mean": 0.8584820036241029,
+    "test_mae_std": 0.04330556889253056
+  },
+  "attention_validation": {
+    "score_shape_on_test": [344, 14, 14],
+    "row_sum_min": 0.9999997615814209,
+    "row_sum_max": 1.000000238418579,
+    "score_min": 1.2618242006823266e-9,
+    "score_max": 0.9862419366836548,
+    "score_std": 0.05356515571475029,
+    "uniform_max_deviation": 0.9148133397102356
+  },
+  "files": {
+    "feature_order.json": {
+      "sha256": "4326dd3c652d4ceb628ea811a505f6acb54f38e67f17b3226e77c223b7cd5bc6"
+    },
+    "fold_metrics.csv": {
+      "sha256": "cf6ab0dd6d62dfeaf4374519551fcbc206430f887dc88db614197f6ca43ad72d"
+    },
+    "metrics.json": {
+      "sha256": "af5f843c3745ecc639b6f74848465d77cfee34596592629320c48b8171b28f1c"
+    },
+    "model.keras": {
+      "sha256": "b9c71bd323bb32d730c96a648102f38fc2cb81d7604ba3b218e6c24b45d714bd"
+    },
+    "model.weights.h5": {
+      "sha256": "6b21b7376cdec0f36f868a303f883434d1c592b7689313a5601f27b12c7d804f"
+    }
+  },
+  "reproduction_limits": [
+    "The paper does not publish its exact fold indices or KFold shuffle rule.",
+    "Standard shuffled KFold with random_state 42 is an explicit reproduction assumption.",
+    "Overlapping sliding windows can share days across internal train and validation folds; the future 30 percent test split remains isolated.",
+    "The downloaded snapshot has 2276 days, while the paper reports 2245.",
+    "This model predicts next-day ADL and does not diagnose an emergency."
+  ]
+}

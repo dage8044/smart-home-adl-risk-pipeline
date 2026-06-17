@@ -1,0 +1,26 @@
+paths:
+  daily_adl_path: data/processed/ribboncare/daily_adl.csv
+  pretrained_encoder_path: outputs/base_model/encoder.pt
+  pretrained_prediction_head_path: outputs/base_model/prediction_head.pt
+  output_dir: outputs/personalization
+
+data:
+  personalization_days: 30
+  window_size: 15
+  validation_windows: 2
+  min_train_windows: 3
+
+model:
+  freeze_encoder: true
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.2
+  bidirectional: false
+  personalized_head_hidden_dim: 64
+
+training:
+  batch_size: 8
+  epochs: 30
+  learning_rate: 0.001
+  loss: mse
+

@@ -1,0 +1,15 @@
+paths:
+  raw_data_dir: data/raw/ribboncare
+  processed_dir: data/processed/ribboncare
+  casas_daily_adl_path: data/processed/casas/daily_adl.csv
+  activity_mapping_path: data/schemas/ribboncare_activity_mapping.yaml
+
+data:
+  exclude_activities:
+    - Other_Activity
+  day_start: "00:00:00"
+  day_end: "23:59:59"
+  user_id_default: ribboncare_user
+  require_activity_label: true
+  enforce_casas_feature_contract: true
+  train_ratio: 0.7

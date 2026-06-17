@@ -1,0 +1,45 @@
+{
+  "artifact_version": "1.0.0",
+  "created_date": "2026-06-11",
+  "framework": "PyTorch",
+  "model_class": "BaseADLPredictor",
+  "encoder_class": "AttentionRNNEncoder",
+  "training_data": "synthetic_pipeline_fixture",
+  "input_contract": {
+    "input_dim": 2,
+    "feature_order": [
+      "Cook",
+      "Sleep"
+    ],
+    "unit": "duration_percentage",
+    "value_range": [
+      0,
+      100
+    ],
+    "day_boundary": "00:00:00-23:59:59",
+    "window_size": 15,
+    "input_timesteps": 14,
+    "missing_activity_policy": "fill_zero"
+  },
+  "architecture": {
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "dropout": 0.2,
+    "bidirectional": false,
+    "prediction_activation": "ReLU"
+  },
+  "files": {
+    "encoder.pt": {
+      "sha256": "b78bed2a269b33bb329fc0198be02720704552a8cb0c3b31d82e0f1b5bb82ab6"
+    },
+    "prediction_head.pt": {
+      "sha256": "a925bc67a9b1d4617247363b606bcdcf83f218007c6a38f289da90fd54fadfb5"
+    }
+  },
+  "intended_use": "Pipeline reproduction and model loading verification only",
+  "limitations": [
+    "The checkpoints were trained with synthetic fixture data.",
+    "Reported fixture metrics are not research or clinical performance.",
+    "The model is not a medical diagnosis or live alert system."
+  ]
+}

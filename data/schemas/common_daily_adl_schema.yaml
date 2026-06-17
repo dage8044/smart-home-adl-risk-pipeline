@@ -1,0 +1,20 @@
+description: Common day-level ADL feature table used as model input.
+
+required_columns:
+  - user_id
+  - date
+
+feature_contract:
+  unit: duration_percentage
+  scale:
+    min: 0
+    max: 100
+  day_boundary: "00:00:00-23:59:59"
+  fixed_feature_order_required: true
+  missing_activity_policy: fill_zero
+
+notes:
+  - Feature columns must be numeric.
+  - Feature order must be fixed before encoder reuse.
+  - Encoder-compatible tables must match the reference feature dimension and order.
+

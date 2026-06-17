@@ -1,0 +1,10 @@
+version: "2026-05-27-priority3-baseline"
+description: Initial Ribboncare-to-common activity ontology mapping.
+
+mapping: {}
+
+notes:
+  - Empty mapping means labels are expected to already match the common ontology.
+  - Add source-to-target mappings here when Ribboncare labels differ only by naming.
+  - Do not map labels unless their activity semantics, unit, and aggregation meaning are compatible.
+

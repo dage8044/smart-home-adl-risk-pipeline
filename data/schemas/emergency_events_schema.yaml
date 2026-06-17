@@ -1,0 +1,19 @@
+description: Emergency event metadata schema for later emergency fine-tuning.
+
+required_columns:
+  - user_id
+  - event_date
+  - data_start_date
+  - data_end_date
+
+optional_columns:
+  - event_id
+  - event_type
+  - label_source
+  - notes
+
+rules:
+  - event_date must not be included in training input windows.
+  - post-event data must not be used as emergency pre-event training input.
+  - days_before_event should be derived when constructing emergency risk datasets.
+

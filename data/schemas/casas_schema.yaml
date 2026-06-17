@@ -1,0 +1,13 @@
+required_internal_event_columns:
+  - user_id
+  - timestamp
+  - sensor_id
+  - sensor_type
+  - location
+  - value
+  - activity
+
+required_daily_adl_columns:
+  - user_id
+  - date
+

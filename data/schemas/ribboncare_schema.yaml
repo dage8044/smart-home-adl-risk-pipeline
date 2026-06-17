@@ -1,0 +1,18 @@
+description: Minimum expected Ribboncare event schema for Priority 3.
+
+required_event_columns:
+  - user_id
+  - timestamp
+  - sensor_id
+  - location
+  - value
+  - activity
+
+optional_event_columns:
+  - sensor_type
+
+assumptions:
+  - Ribboncare provides activity labels.
+  - Activity labels are semantically compatible with the common ADL ontology.
+  - Raw sensor-only activity recognition is out of Priority 3 scope.
+

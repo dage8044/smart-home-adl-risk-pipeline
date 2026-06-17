@@ -1,0 +1,38 @@
+seed: 42
+
+paths:
+  processed_dir: data/processed/casas_paper
+  output_dir: outputs/casas_paper_multi_seed_fixed80
+
+data:
+  window_size: 15
+
+model:
+  architecture: paper_attention_rnn
+  framework: keras
+  backend: tensorflow
+  lstm_layers: 2
+  lstm_hidden_dim: 61
+  ff_layers: 3
+  ff_hidden_dim: 13
+  dropout: 0.04
+  attention_type: dot_product_self_attention
+
+training:
+  batch_size: 128
+  epochs: 80
+  learning_rate: 0.01
+  shuffle: true
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 0.0000001
+  seeds:
+    - 42
+    - 43
+    - 44
+  output_bias_initializer: train_target_mean
+  validation:
+    enabled: true
+    strategy: user_temporal_tail
+    fraction: 0.2
+    purge_gap: 14

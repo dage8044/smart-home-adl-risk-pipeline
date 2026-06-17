@@ -1,0 +1,40 @@
+seed: 42
+
+paths:
+  processed_dir: data/processed/casas_paper
+  output_dir: outputs/casas_corrected_attention_rnn
+
+data:
+  window_size: 15
+
+model:
+  architecture: paper_attention_rnn
+  framework: keras
+  backend: tensorflow
+  lstm_layers: 2
+  lstm_hidden_dim: 61
+  ff_layers: 3
+  ff_hidden_dim: 13
+  dropout: 0.04
+  attention_type: dot_product_self_attention
+
+training:
+  batch_size: 128
+  epochs: 80
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 0.0000001
+  folds: 3
+  cross_validation:
+    splitter: kfold
+    shuffle: true
+    random_state: 42
+  selection:
+    learning_rate_candidates:
+      - 0.1
+      - 0.03
+      - 0.01
+      - 0.003
+      - 0.001
+    max_dead_target_mass_fraction: 0.05
+    max_zero_rate_excess: 0.15

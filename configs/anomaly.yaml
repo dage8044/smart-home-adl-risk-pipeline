@@ -1,0 +1,12 @@
+paths:
+  train_prediction_path: outputs/base_model/train_predictions.csv
+  test_prediction_path: outputs/base_model/predictions.csv
+  reference_daily_adl_path: data/processed/casas/train.csv
+  output_dir: outputs/anomalies
+
+anomaly:
+  p_value: 0.925
+  use_zscore: true
+  use_boxplot_explainer: true
+  iqr_multiplier: 1.5
+

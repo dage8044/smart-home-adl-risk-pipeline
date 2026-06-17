@@ -1,0 +1,11 @@
+paths:
+  anomaly_path: outputs/anomalies/anomalies.csv
+  risk_score_path: outputs/emergency/risk_scores.csv
+  output_dir: outputs/offline_alerts
+
+alert:
+  emergency_risk_threshold: 0.7
+  high_emergency_risk_threshold: 0.85
+  combined_risk_threshold: 0.5
+  combined_zscore_threshold: 1.0
+  allow_anomaly_only: true

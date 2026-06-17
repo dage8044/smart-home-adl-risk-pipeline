@@ -1,0 +1,47 @@
+seed: 42
+
+paths:
+  labeled_data_dir: ../labeled_data/labeled
+  processed_dir: data/processed/casas_paper
+  output_dir: outputs/casas_paper_attention_rnn_tensorflow
+
+data:
+  user_file_pattern: "hh{user_number}.csv"
+  user_number_start: 101
+  user_number_end: 130
+  output_user_prefix: csh
+  exclude_activities:
+    - Other_Activity
+    - Housekeeping
+  normalize_resident_prefix: true
+  train_ratio: 0.7
+  window_size: 15
+
+model:
+  input_dim: null
+  architecture: paper_attention_rnn
+  framework: keras
+  backend: tensorflow
+  lstm_layers: 2
+  lstm_hidden_dim: 61
+  ff_layers: 3
+  ff_hidden_dim: 13
+  dropout: 0.04
+  attention_type: dot_product_self_attention
+  dropout_placement: after_hidden_layers
+
+training:
+  batch_size: 128
+  epochs: 80
+  learning_rate: 0.1
+  optimizer: adam
+  beta1: 0.9
+  beta2: 0.999
+  epsilon: 0.0000001
+  loss: mse
+  folds: 3
+  cross_validation:
+    splitter: kfold
+    shuffle: true
+    random_state: 42
+  device: auto

@@ -1,0 +1,30 @@
+seed: 42
+
+paths:
+  raw_data_dir: data/raw/casas
+  processed_dir: data/processed/casas
+  output_dir: outputs/base_model
+
+data:
+  exclude_activities:
+    - Other_Activity
+  day_start: "00:00:00"
+  day_end: "23:59:59"
+  train_ratio: 0.7
+  window_size: 15
+  user_id_default: casas_user
+
+model:
+  input_dim: null
+  hidden_dim: 128
+  num_layers: 1
+  dropout: 0.2
+  bidirectional: false
+
+training:
+  batch_size: 128
+  epochs: 80
+  learning_rate: 0.001
+  optimizer: adam
+  loss: mse
+

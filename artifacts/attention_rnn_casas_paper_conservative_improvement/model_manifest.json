@@ -1,0 +1,99 @@
+{
+  "artifact_version": "1.0.0",
+  "created_date": "2026-06-16",
+  "model_name": "paper_conservative_improved_attention_rnn",
+  "framework": {
+    "name": "Keras",
+    "backend": "TensorFlow"
+  },
+  "training_data": "CASAS labeled hh101-hh130 downloaded snapshot",
+  "preprocessing_config": "configs/casas_paper_preprocessing.yaml",
+  "training_config": "configs/casas_paper_conservative_improvement.yaml",
+  "input_contract": {
+    "input_dim": 41,
+    "feature_order_file": "feature_order.json",
+    "unit": "daily_duration_percentage",
+    "value_range": [0, 100],
+    "day_boundary": "00:00:00-24:00:00",
+    "window_size": 15,
+    "input_timesteps": 14,
+    "missing_activity_policy": "fill_zero"
+  },
+  "architecture": {
+    "lstm_layers": 2,
+    "lstm_hidden_dim": 61,
+    "attention": "Keras dot-product self-attention between LSTM layers",
+    "feed_forward_layers_including_output": 3,
+    "feed_forward_hidden_dim": 13,
+    "dropout": 0.04,
+    "output_activation": "ReLU"
+  },
+  "paper_conservative_changes": [
+    "The AttentionRNN architecture is unchanged.",
+    "The final Dense bias is initialized from the fold train target mean to avoid early ReLU output collapse.",
+    "Learning rate is selected using train-only purged temporal validation.",
+    "Early stopping uses validation loss with patience 100, matching the paper supplement more closely than test-based tuning.",
+    "The final model is refit on all train windows for the median best epoch selected from train-only folds."
+  ],
+  "selection": {
+    "test_used_during_selection": false,
+    "splitter": "purged_temporal",
+    "folds": 3,
+    "initial_train_fraction": 0.6,
+    "purge_gap": 14,
+    "learning_rate_candidates": [0.1, 0.03, 0.01, 0.003, 0.001],
+    "selected_learning_rate": 0.01,
+    "selected_epochs": 26,
+    "selection_metric": "mean validation MSE"
+  },
+  "result": {
+    "test_windows": 344,
+    "test_mse": 5.463437905353451,
+    "test_mae": 0.661174967339205,
+    "rolling_window_mean_mse": 4.600023687717982,
+    "rolling_window_mean_mae": 0.637254898766217,
+    "prediction_zero_rate": 0.5909671015314805,
+    "target_zero_rate": 0.5960720363017583,
+    "dead_target_mass_fraction": 0.01227684395614549
+  },
+  "comparison": {
+    "paper_parameter_reproduction_test_mse_mean": 7.15784470634743,
+    "corrected_kfold_fixed80_test_mse": 5.67604027114027,
+    "conservative_kfold_earlystop_test_mse": 5.607861433113639,
+    "conservative_temporal_fixed80_test_mse": 6.288930430553994
+  },
+  "files": {
+    "candidate_fold_metrics.csv": {
+      "sha256": "daf21d33813052b83d18baba23dfbd88d462feba2ca04f66a4e6245557866ae9"
+    },
+    "candidate_summary.csv": {
+      "sha256": "696374c3a4701226b61a9a31d69b24c656da591d2bd2891fdedfadbba8d122ac"
+    },
+    "feature_order.json": {
+      "sha256": "4326dd3c652d4ceb628ea811a505f6acb54f38e67f17b3226e77c223b7cd5bc6"
+    },
+    "final_history.csv": {
+      "sha256": "e4f7a6605b6db4944afcd3303673970302a364b9b0d50a5d9fa4ffe295439f23"
+    },
+    "final_predictions.csv": {
+      "sha256": "94e03b50cfc4cddbce93c92cd63a2d7b3eb08540b28f010956c59df4691a6ec4"
+    },
+    "metrics.json": {
+      "sha256": "22d2b093dbe59dc0cc8f138b09653689c3ab3dce16bdd7cc22cf2043736ed855"
+    },
+    "model.keras": {
+      "sha256": "5269246738c029dee491c6a7772421e5571a374cad2d3897660b8e42c268899e"
+    },
+    "model.weights.h5": {
+      "sha256": "bbceabcfe4cae44c9a8461f1648d7e44c6c4725e6d681739388e1b46fd4302bf"
+    },
+    "output_activity_health.csv": {
+      "sha256": "3c7c9060720be9f654b214511e0cb50fc0a67b539cbed41b9bba0fd8b1ee338e"
+    }
+  },
+  "limits": [
+    "This model still does not outperform the rolling 14-day mean MSE baseline.",
+    "The result is a research artifact, not an emergency prediction model.",
+    "The downloaded CASAS snapshot does not exactly match the paper's reported day/window counts."
+  ]
+}
